@@ -9,3 +9,13 @@ that for an actual value to match an expected one, they both must consist of the
 sequence of characters. For collections (basically Maps and Lists), they must have the
 same elements that match in the same sequence, with cases where the additional elements
 in the actual collection are ignored.
+
+## Matching Bodies
+
+## Matching Paths
+
+## Matching Queries
+
+## Matching Headers
+
+## Matching Status Codes

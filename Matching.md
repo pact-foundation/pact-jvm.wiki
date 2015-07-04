@@ -21,6 +21,8 @@ Other formats will either have their own matching rules, or will follow the JSON
 ### JSON body matching rules
 
 Bodies consist of Objects (Maps of Key-Value pairs), Arrays (Lists) and values (Strings, Numbers, true, false, null).
+Body matching rules are prefixed with `$.body`.
+
 The following method is used to determine if two bodies match:
 
 1. If both the actual body and expected body are empty, the bodies match.
@@ -47,11 +49,29 @@ same number of keys, they don't match.
     1. if the actual map contains the key, compare the values
     2. otherwise they don't match
 
+Postel's law govers if we allow unexpected keys or not.
+
 #### For comparing lists
 
-    
+1. If there is a body matcher defined that matches the path to the list, default
+to that matcher and then compare the list contents.
+2. If the expected list is empty and the actual one is not, the lists don't match.
+3. Otherwise
+    1. compare the list sizes
+    2. compare the list contents
 
-Postel's law govers if we allow unexpected keys or not.
+##### For comparing list contents
+
+1. For each value in the expected list:
+    1. If the index of the value is less than the actual list's size, compare the value
+       with the actual value at the same index using the method for comparing values.
+    2. Otherwise the value doesn't match
+
+#### For comparing values
+
+1. If there is a matcher defined that matches the path to the value, default to that
+matcher
+2. Otherwise compare the values using equality.
 
 ## Matching Paths
 
@@ -75,6 +95,28 @@ are compared in the order they appear in the query string.
 
 ## Matching Headers
 
+1. Do a case-insensitive sort of the headers by keys
+2. For each expected header in the sorted list:
+    1. If the actual headers contain that key, compare the header values
+    2. Otherwise the header does not match
+
+For matching header values:
+
+1. If there is a matcher defined for `$.header.<HEADER_KEY>`, default to that matcher
+2. Otherwise strip all whitespace after commas and compare the resulting strings.
+
+### Matching Request Headers
+
+Request headers are matched by excluding the cookie header.
+
+### Matching Request cookies
+
+If the list of expected cookies contains all the actual cookies, the cookies match.
+
 ## Matching Status Codes
 
 Status codes are compared as integer values.
+
+## Matching HTTP Methods
+
+The actual and expected methods are compared as case-insensitive strings.

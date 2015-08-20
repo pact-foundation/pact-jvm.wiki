@@ -159,3 +159,59 @@ So the expression `$.body.item1.level[2].id` will match the highlighted item in 
 ```
 
 while `$.body.*.level[*].id` will match all the ids of all the levels for all items.
+
+## Matcher selection algorithm
+
+Due to the star notation, there can be multiple matcher paths defined that correspond to an item. The first, most specific expression is selected by assigning weightings to each path element and taking the product of the weightings. The matcher with the path with the largest weighting is used.
+
+* The root node (`$`) is assigned the value 2.
+* Any path element that does not match is assigned the value 0.
+* Any property name that matches a path element is assigned the value 2.
+* Any array index that matches a path element is assigned the value 2.
+* Any star (`*`) that matches a property or array index is assigned the value 1.
+* Everything else is assigned the value 0.
+
+So for the body with highlighted item:  
+
+```js
+{
+  "item1": {
+    "level": [
+      {
+        "id": 100
+      },
+      {
+        "id": 101
+      },
+      {
+        "id": 102 // <--- Item under consideration
+      },
+      {
+        "id": 103
+      }
+    ]
+  }
+}
+```
+
+The expressions will have the following weightings:
+
+| expression | weighting calculation | weighting |
+|------------|-----------------------|-----------|
+| $ | $(2) | 2 |
+| $.body | $(2).body(2) | 4 |
+| $.body.item1 | $(2).body(2).item1(2) | 8 |
+| $.body.item2 | $(2).body(2).item2(0) | 0 |
+| $.header.item1 | $(2).header(0).item1(2) | 0 |
+| $.body.item1.level | $(2).body(2).item1(2).level(2) | 16 |
+| $.body.item1.level[1] | $(2).body(2).item1(2).level(2)[1(2)] | 32 |
+| $.body.item1.level[1].id | $(2).body(2).item1(2).level(2)[1(2)].id(2) | 64 |
+| $.body.item1.level[1].name | $(2).body(2).item1(2).level(2)[1(2)].name(0) | 0 |
+| $.body.item1.level[2] | $(2).body(2).item1(2).level(2)[2(0)] | 0 |
+| $.body.item1.level[2].id | $(2).body(2).item1(2).level(2)[2(0)].id(2) | 0 |
+| $.body.item1.level[*].id | $(2).body(2).item1(2).level(2)[*(1)].id(2) | 32 |
+| $.body.*.level[*].id | $(2).body(2).*(1).level(2)[*(1)].id(2) | 8 |
+
+So for the item with id 102, the matcher with path `$.body.item1.level[1].id` and weighting 64 will be selected.
+
+

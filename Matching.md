@@ -120,3 +120,40 @@ Status codes are compared as integer values.
 ## Matching HTTP Methods
 
 The actual and expected methods are compared as case-insensitive strings.
+
+# Matching Rules
+
+Pact supports extending the matching rules on each type of object (Request, Response or Message) with a `matchingRules` element in the pact file. This is a map of JSON path strings to a matcher. When an item is being compared, if there is an entry in the matching rules that corresponds to the path to the item, the comparison will be delegated to the defined matcher.
+
+## Matcher Path expressions
+
+Pact JVM does not support the full JSON path expressions, only ones that match the following rules:
+
+1. All paths start with a dollar `$`, representing the root.
+2. All path elements are separated by periods `.`, except array indices which use square brackets `[]`.
+3. The second element of the path is the http type that the matcher is applied to (e.g., `$.body` or `$.header`).
+4. Path elements represent keys.
+5. A star `*` can be used to match all keys of a map or all items of an array (one level only).
+
+So the expression `$.body.item1.item2[2].id` will match the highlighted item in the following body:
+
+```js
+{
+  "item1": {
+    "item2": [
+      {
+        "id": 100
+      },
+      {
+        "id": 101
+      },
+      {
+        "id": 102 // <---- $.body.item1.item2[2].id
+      },
+      {
+        "id": 103
+      }
+    ]
+  }
+}
+```

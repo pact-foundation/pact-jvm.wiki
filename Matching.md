@@ -129,18 +129,18 @@ Pact supports extending the matching rules on each type of object (Request, Resp
 
 Pact JVM does not support the full JSON path expressions, only ones that match the following rules:
 
-1. All paths start with a dollar `$`, representing the root.
-2. All path elements are separated by periods `.`, except array indices which use square brackets `[]`.
+1. All paths start with a dollar (`$`), representing the root.
+2. All path elements are separated by periods (`.`), except array indices which use square brackets (`[]`).
 3. The second element of the path is the http type that the matcher is applied to (e.g., `$.body` or `$.header`).
 4. Path elements represent keys.
-5. A star `*` can be used to match all keys of a map or all items of an array (one level only).
+5. A star (`*`) can be used to match all keys of a map or all items of an array (one level only).
 
-So the expression `$.body.item1.item2[2].id` will match the highlighted item in the following body:
+So the expression `$.body.item1.level[2].id` will match the highlighted item in the following body:
 
 ```js
 {
   "item1": {
-    "item2": [
+    "level": [
       {
         "id": 100
       },
@@ -148,7 +148,7 @@ So the expression `$.body.item1.item2[2].id` will match the highlighted item in 
         "id": 101
       },
       {
-        "id": 102 // <---- $.body.item1.item2[2].id
+        "id": 102 // <---- $.body.item1.level[2].id
       },
       {
         "id": 103
@@ -157,3 +157,5 @@ So the expression `$.body.item1.item2[2].id` will match the highlighted item in 
   }
 }
 ```
+
+while `$.body.*.level[*].id` will match all the ids of all the levels for all items.

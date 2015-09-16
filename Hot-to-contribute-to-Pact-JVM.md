@@ -49,3 +49,15 @@ To build the SBT modules:
 To publish to a nexus repo, change the url in project/Build.scala then run:
 
     $ sbt clean test publish
+
+## Project structure
+
+The project is in 3 basic parts (model, consumer and provider). 
+
+The model modules (pact-jvm-model, pact-jvm-model-v3, pact-jvm-matchers) deal with reading and writing the pact file format and how to match pacts and provides the pact mock server. 
+
+The consumer modules (pact-jvm-consumer\*) deal with providing support for writing consumer tests for different test frameworks. 
+
+The provider modules (pact-jvm-provider\*) deal with validating pacts against a provider with support for a number of build tools. 
+
+Finally, pact-jvm-server is a standalone mock server and pact-specification-test tests pact-jvm against the specification test cases.

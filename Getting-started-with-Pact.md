@@ -1,7 +1,7 @@
 # Pact 101 - Getting started with Pact and Consumer Driven Contract Testing
 
 So you heard about **Pact** and want to get started. This guide should hopefully
-get you going in the correct direction.
+get you going in the right direction.
 
 ## What is Pact?
 
@@ -11,7 +11,7 @@ The **Pact** family of testing frameworks ([Pact-JVM](https://github.com/DiUS/pa
 [Pact Go](https://github.com/seek-jobs/pact-go),
 [Pact.js](https://github.com/DiUS/pact-consumer-js-dsl), [Pact Swift](https://github.com/DiUS/pact-consumer-swift) etc.)
 provide support for **Consumer Driven Contract Testing** between dependent systems where
-the integration is based on HTTP or message queues. They are particularly useful
+the integration is based on HTTP (or message queues for some of the implementations). They are particularly useful
 for µ-services where there can be lots of inter-dependent services and integration
 testing quickly becomes un-feasable.
 
@@ -87,14 +87,31 @@ Most of the information can be found on the Github pages for the various Pact im
 
 - Ruby Pact: https://github.com/realestate-com-au/pact
 - JVM Pact: https://github.com/DiUS/pact-jvm
-- .Net Pact https://github.com/SEEK-Jobs/pact-net
+- .Net Pact: https://github.com/SEEK-Jobs/pact-net
 - Pact Go: https://github.com/seek-jobs/pact-go
 - Pact.js: https://github.com/DiUS/pact-consumer-js-dsl
 - Pact Swift: https://github.com/DiUS/pact-consumer-swift
 
-In particular, to get an understanding of how Pact works: https://github.com/realestate-com-au/pact#how-does-it-work.
+In particular, to get an understanding of how Pact works, read: https://github.com/realestate-com-au/pact#how-does-it-work.
 
-As with most open-source projects, Pact has a vibrant on-line community. There is a Google group and a Gitter channel for the [Ruby](https://github.com/realestate-com-au/pact) and [JVM](https://github.com/DiUS/pact-jvm) versions (click on the Gitter images on the Github pages). I would recommend searching through or posting your questions there, someone will be sure to answer.
+### Start with a Consumer Test
+
+It is all about the Consumer, so start there. There is support for a number of test frameworks,
+so depending what test tooling you use, read up on the docs for that.
+
+For Ruby and RSpec, read (Simplifying micro-service testing with pacts)[http://dius.com.au/2014/05/19/simplifying-micro-service-testing-with-pacts/] for an example.
+
+For JVM based test frameworks (JUnit, Groovy, etc.), have a look at https://github.com/DiUS/pact-jvm#service-consumers.
+The JUnit one seems to be the most popular. There are lots of example tests.
+
+Once you have a running consumer test, you should have pact files being generated. These are the
+contracts in the **Consumer Driven Contracts** sense. You can publish these files in a
+number of ways. Common ways would be to commit them to your source repository, upload them
+to a file server, store them as artifacts in your CI build or upload them to a Pact Broker.
+
+### Verify your provider 
+
+As with most open-source projects, Pact has a vibrant on-line community. There is a (Google group)[https://groups.google.com/forum/#!forum/pact-support] and a Gitter channel for the [Ruby](https://github.com/realestate-com-au/pact) and [JVM](https://github.com/DiUS/pact-jvm) versions (click on the Gitter images on the Github pages). I would recommend searching through or posting your questions there, someone will be sure to answer.
 
 - Pact wiki: https://github.com/realestate-com-au/pact/wiki
 - Google users group: https://groups.google.com/forum/#!forum/pact-support

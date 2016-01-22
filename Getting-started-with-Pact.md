@@ -99,7 +99,7 @@ In particular, to get an understanding of how Pact works, read: https://github.c
 It is all about the Consumer, so start there. There is support for a number of test frameworks,
 so depending what test tooling you use, read up on the docs for that.
 
-For Ruby and RSpec, read (Simplifying micro-service testing with pacts)[http://dius.com.au/2014/05/19/simplifying-micro-service-testing-with-pacts/] for an example.
+For Ruby and RSpec, read [Simplifying micro-service testing with pacts](http://dius.com.au/2014/05/19/simplifying-micro-service-testing-with-pacts/) for an example.
 
 For JVM based test frameworks (JUnit, Groovy, etc.), have a look at https://github.com/DiUS/pact-jvm#service-consumers.
 The JUnit one seems to be the most popular. There are lots of example tests.
@@ -107,13 +107,13 @@ The JUnit one seems to be the most popular. There are lots of example tests.
 Once you have a running consumer test, you should have pact files being generated. These are the
 contracts in the **Consumer Driven Contracts** sense. You can publish these files in a
 number of ways. Common ways would be to commit them to your source repository, upload them
-to a file server, store them as artifacts in your CI build or upload them to a Pact Broker.
+to a file server, store them as artifacts in your CI build or upload them to a [Pact Broker](https://github.com/bethesque/pact_broker).
 
 ### Verify your provider
 
 ## Where can I get support?
 
-As with most open-source projects, Pact has a vibrant on-line community. There is a (Google group)[https://groups.google.com/forum/#!forum/pact-support] and a Gitter channel for the [Ruby](https://github.com/realestate-com-au/pact) and [JVM](https://github.com/DiUS/pact-jvm) versions (click on the Gitter images on the Github pages). I would recommend searching through or posting your questions there, someone will be sure to answer.
+As with most open-source projects, Pact has a vibrant on-line community. There is a [Google group](https://groups.google.com/forum/#!forum/pact-support) and a Gitter channel for the [Ruby](https://github.com/realestate-com-au/pact) and [JVM](https://github.com/DiUS/pact-jvm) versions (click on the Gitter images on the Github pages). I would recommend searching through or posting your questions there, someone will be sure to answer.
 
 - Pact wiki: https://github.com/realestate-com-au/pact/wiki
 - Google users group: https://groups.google.com/forum/#!forum/pact-support

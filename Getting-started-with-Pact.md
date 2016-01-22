@@ -109,7 +109,9 @@ contracts in the **Consumer Driven Contracts** sense. You can publish these file
 number of ways. Common ways would be to commit them to your source repository, upload them
 to a file server, store them as artifacts in your CI build or upload them to a Pact Broker.
 
-### Verify your provider 
+### Verify your provider
+
+## Where can I get support?
 
 As with most open-source projects, Pact has a vibrant on-line community. There is a (Google group)[https://groups.google.com/forum/#!forum/pact-support] and a Gitter channel for the [Ruby](https://github.com/realestate-com-au/pact) and [JVM](https://github.com/DiUS/pact-jvm) versions (click on the Gitter images on the Github pages). I would recommend searching through or posting your questions there, someone will be sure to answer.
 

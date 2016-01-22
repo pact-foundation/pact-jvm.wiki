@@ -1,0 +1,102 @@
+# Pact 101 - Getting started with Pact and Consumer Driven Contract Testing
+
+So you heard about **Pact** and want to get started. This guide should hopefully
+get you going in the correct direction.
+
+## What is Pact?
+
+The **Pact** family of testing frameworks ([Pact-JVM](https://github.com/DiUS/pact-jvm),
+[Pact Ruby](https://github.com/realestate-com-au/pact),
+[Pact .NET](https://github.com/SEEK-Jobs/pact-net),
+[Pact Go](https://github.com/seek-jobs/pact-go),
+[Pact.js](https://github.com/DiUS/pact-consumer-js-dsl), [Pact Swift](https://github.com/DiUS/pact-consumer-swift) etc.)
+provide support for **Consumer Driven Contract Testing** between dependent systems where
+the integration is based on HTTP or message queues. They are particularly useful
+for µ-services where there can be lots of inter-dependent services and integration
+testing quickly becomes un-feasable.
+
+But before we can get deeper into **Pact**, you would need to get an understanding of **Consumer Driven Contracts**.
+
+## What are Consumer Driven Contracts?
+
+**Consumer Driven Contracts** is a pattern or methodology where contracts between inter-dependent
+services are designed from the perspective of a service consumer. The main article for it is http://martinfowler.com/articles/consumerDrivenContracts.html, but it is a bit
+dated with respect to technology (it talks a lot about XML and Schemas). But the concepts
+expressed in the article are relevant to the computer systems we build today.
+
+I find a lot of the time the teams who are building µ-services or internal APIs
+follow the same thinking as for external or public APIs. The service provider or API
+team think of all the things that any consumer of their service would need (making
+  many assumptions along the way) and then provide the service along with documentation
+  on how to use it. They _build it and hope the consumers will come_.
+
+When they later need to change it, they make the changes and then
+  publish it along with instructions that all consumers need to follow to use the
+  updated API. They may include multiple versions of the service to protect
+  consumers from breaking changes.
+
+![Dictator Driven Contracts](consumer drivern contracts 3.png)
+
+I call this **Dictator Driven Contracts**.
+
+Some of the main problems are the assumptions made may not be correct for any
+consumer so there is sometimes extra work required to use the service. Also, if
+the instructions to change the consumer where missed, this could lead to broken
+interactions and production defects. It makes it difficult to make changes to
+your services, especially if you don't know who all your consumers are.
+
+![Broken Consumers](consumer drivern contracts 4.png)
+
+I witnessed first hand two teams developing and consuming an API. It took them a
+number of days to get the interaction working in a integration testing environment
+after building the consumer and provider because the
+consumer team assumed the API would be based on posting a JSON document
+(it was being invoked from a web browser) while the provider team
+implemented an application/x-www-form-urlencoded POST API.
+
+But the irony is in the case for internal APIs and services, it is not that hard
+to work out who all the consumers of your service are and what thier requrements may be.
+Most of the time, they all work for the same organisation.
+
+**Consumer Driven Contracts** turns this all around. The contract for the interaction
+is developed by the consumer of a service.
+
+![Consumer Driven Contracts](consumer drivern contracts 5.png)
+
+The benefits to this approach are that you know who all the consumers of your service
+are, you'll know when you make breaking changes so it is easier to make changes and the
+contract is also a form of documentation. Secondally, you'll know exactly what
+functionality needs to be provided so you can implement the right services needed by
+your consumers and can follow the [YAGNI](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it) priciple.
+
+The development of the interaction starts from the consumer side, hopefully with a test.
+The consumer team defines the contract for the interaction and implements the service consumer
+based on the contract.
+
+![Consumer Driven Contracts](Pact1.png)
+
+This contract is then provided to the provider team (in
+some cases it is the same team) and the provider service is implemented to furfull the
+contract.
+
+![Consumer Driven Contracts](Pact2.png)
+
+## What do I need to do to get started?
+
+Most of the information can be found on the Github pages for the various Pact implementations. The Ruby Pact one has a lot of information in the wikis.
+
+- Ruby Pact: https://github.com/realestate-com-au/pact
+- JVM Pact: https://github.com/DiUS/pact-jvm
+- .Net Pact https://github.com/SEEK-Jobs/pact-net
+- Pact Go: https://github.com/seek-jobs/pact-go
+- Pact.js: https://github.com/DiUS/pact-consumer-js-dsl
+- Pact Swift: https://github.com/DiUS/pact-consumer-swift
+
+In particular, to get an understanding of how Pact works: https://github.com/realestate-com-au/pact#how-does-it-work.
+
+As with most open-source projects, Pact has a vibrant on-line community. There is a Google group and a Gitter channel for the [Ruby](https://github.com/realestate-com-au/pact) and [JVM](https://github.com/DiUS/pact-jvm) versions (click on the Gitter images on the Github pages). I would recommend searching through or posting your questions there, someone will be sure to answer.
+
+- Pact wiki: https://github.com/realestate-com-au/pact/wiki
+- Google users group: https://groups.google.com/forum/#!forum/pact-support
+- Gitter: https://gitter.im/realestate-com-au/pact?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge
+- Twitter: @pact_up

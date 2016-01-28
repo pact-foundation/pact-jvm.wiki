@@ -111,6 +111,12 @@ to a file server, store them as artifacts in your CI build or upload them to a [
 
 ### Verify your provider
 
+The second half of the approach, is to verify that your provider actually behaves
+in the way that the consumers expect. For each consumer that has implemented a
+consumer test, you should have a pact file published somewhere. Typically, you want
+to verify your provider in its CI build, so you'll know when changes have broken the
+interaction with a consumer, and you'll also know which consumer you have impacted.
+
 Given a set of published pact files, there are two main ways to verify that your
 provider adheres to the contracts encapsulated in the pact files.
 
@@ -118,19 +124,28 @@ provider adheres to the contracts encapsulated in the pact files.
 
 The first way is to use a build plugin that can execute the requests in a pact
 file against your provider. In some cases (like the Ruby Rake tasks), the provider
-is started from within a test harness (Rack Test for ruby) and the requests are
-replayed and the responses compared to the expected responses in the pact file.
+is started from within a test harness (Rack Test for ruby), the requests are
+replayed and then the responses compared to the expected responses from the pact file.
 In other cases (like the Maven and Gradle plugins), the actual provider needs to
 be running and the build plugin makes the actual requests to the running provider.
 
-For an example of using the Ruby Rake tasks for a Ruby provider, read "The Provider"
+For an example of using the Ruby Rake tasks for a Ruby provider, read **"The Provider"**
 section of [Simplifying micro-service testing with pacts](http://dius.com.au/2014/05/19/simplifying-micro-service-testing-with-pacts/).
 
 The readmes for the JVM build plugins (Maven, Gradle, Leiningen and SBT) contain more
 information on how to use those tools. In most cases, you need to be able to start
 your provider beforehand and stop it afterwards, and have a way of providing test
 data required by the pacts. Refer to the [Service Providers](https://github.com/DiUS/pact-jvm#service-providers)
-section of the Pact-JVM readme.
+section of the Pact-JVM readme for more information.
+
+Pact has [a state change mechanism](https://github.com/realestate-com-au/pact/wiki/Provider-states)
+for contolling the state of the provider during the verification test run. Essentially,
+this is a hook that can be called before each request with a description of what the
+expected state that provider needs to be in to be able to successfully handle the
+request. Examples would be things like _"User Andy should exist"_ or _"There order table should be empty"_.
+The Ruby implementation allows setup and teardown blocks to be defined, while the
+JVM build plugins allow a state change URL to be defined which will receive a POST
+request with the state description before the actual request is made.
 
 #### Using a testing framework to verify pacts
 
@@ -143,9 +158,11 @@ of orchestration, especially in a CI environment.
 Thanks to a community contribution, a [Pact JUnit provider runner](https://github.com/DiUS/pact-jvm/tree/master/pact-jvm-provider-junit)
  is available for people using a JVM based provider. It allows you to exercise only the portion of your
 provider code that deals with handling the requests, and you can use the JUnit setup
-and teardown mechanisms to setup data required for the pacts. You can also use the
+and teardown mechanisms as well as a state annotation marker to setup data required for the pacts. You can also use the
 standard mocking frameworks to stub out dependencies, although I would add a caution
-to make sure you are not affecting behaviour.
+to make sure you are not affecting behaviour with your mocks and stubs. The
+[README](https://github.com/DiUS/pact-jvm/tree/master/pact-jvm-provider-junit)
+contains more information.
 
 ## Where can I get support?
 

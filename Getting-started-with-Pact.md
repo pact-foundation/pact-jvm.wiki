@@ -111,6 +111,42 @@ to a file server, store them as artifacts in your CI build or upload them to a [
 
 ### Verify your provider
 
+Given a set of published pact files, there are two main ways to verify that your
+provider adheres to the contracts encapsulated in the pact files.
+
+#### Using a build plugin to verify pacts
+
+The first way is to use a build plugin that can execute the requests in a pact
+file against your provider. In some cases (like the Ruby Rake tasks), the provider
+is started from within a test harness (Rack Test for ruby) and the requests are
+replayed and the responses compared to the expected responses in the pact file.
+In other cases (like the Maven and Gradle plugins), the actual provider needs to
+be running and the build plugin makes the actual requests to the running provider.
+
+For an example of using the Ruby Rake tasks for a Ruby provider, read "The Provider"
+section of [Simplifying micro-service testing with pacts](http://dius.com.au/2014/05/19/simplifying-micro-service-testing-with-pacts/).
+
+The readmes for the JVM build plugins (Maven, Gradle, Leiningen and SBT) contain more
+information on how to use those tools. In most cases, you need to be able to start
+your provider beforehand and stop it afterwards, and have a way of providing test
+data required by the pacts. Refer to the [Service Providers](https://github.com/DiUS/pact-jvm#service-providers)
+section of the Pact-JVM readme.
+
+#### Using a testing framework to verify pacts
+
+The biggest disadvantge in using some of the build plugins, is that you need to have
+your provider running, and you need to be able to setup test data. This involves either
+preloading fixture data required by all the pacts beforehand, or using the state change
+mechanism to change the providers state on the fly. Both methods require a fair amount
+of orchestration, especially in a CI environment.
+
+Thanks to a community contribution, a [Pact JUnit provider runner](https://github.com/DiUS/pact-jvm/tree/master/pact-jvm-provider-junit)
+ is available for people using a JVM based provider. It allows you to exercise only the portion of your
+provider code that deals with handling the requests, and you can use the JUnit setup
+and teardown mechanisms to setup data required for the pacts. You can also use the
+standard mocking frameworks to stub out dependencies, although I would add a caution
+to make sure you are not affecting behaviour.
+
 ## Where can I get support?
 
 As with most open-source projects, Pact has a vibrant on-line community. There is a [Google group](https://groups.google.com/forum/#!forum/pact-support) and a Gitter channel for the [Ruby](https://github.com/realestate-com-au/pact) and [JVM](https://github.com/DiUS/pact-jvm) versions (click on the Gitter images on the Github pages). I would recommend searching through or posting your questions there, someone will be sure to answer.

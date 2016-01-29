@@ -12,15 +12,15 @@ The **Pact** family of testing frameworks ([Pact-JVM](https://github.com/DiUS/pa
 [Pact.js](https://github.com/DiUS/pact-consumer-js-dsl), [Pact Swift](https://github.com/DiUS/pact-consumer-swift) etc.)
 provide support for **Consumer Driven Contract Testing** between dependent systems where
 the integration is based on HTTP (or message queues for some of the implementations). They are particularly useful
-for µ-services where there can be lots of inter-dependent services and integration
+for µ-services, where there can be lots of inter-dependent services and integration
 testing quickly becomes un-feasable.
 
-But before we can get deeper into **Pact**, you would need to get an understanding of **Consumer Driven Contracts**.
+Before we can get deeper into **Pact**, you need to get an understanding of **Consumer Driven Contracts**.
 
 ## What are Consumer Driven Contracts?
 
 **Consumer Driven Contracts** is a pattern or methodology where contracts between inter-dependent
-services are designed from the perspective of a service consumer. The main article for it is http://martinfowler.com/articles/consumerDrivenContracts.html, but it is a bit
+services are designed from the perspective of a service consumer. The main article for it is [Consumer-Driven Contracts: A Service Evolution Pattern](http://martinfowler.com/articles/consumerDrivenContracts.html), but it is a bit
 dated with respect to technology (it talks a lot about XML and Schemas). But the concepts
 expressed in the article are relevant to the computer systems we build today.
 
@@ -51,11 +51,11 @@ I witnessed first hand two teams developing and consuming an API. It took them a
 number of days to get the interaction working in a integration testing environment
 after building the consumer and provider because the
 consumer team assumed the API would be based on posting a JSON document
-(it was being invoked from a web browser) while the provider team
+(it was being invoked from a web browser), while the provider team
 implemented an application/x-www-form-urlencoded POST API.
 
 But the irony is in the case for internal APIs and services, it is not that hard
-to work out who all the consumers of your service are and what thier requrements may be.
+to work out who all the consumers of your service are and what their requrements may be.
 Most of the time, they all work for the same organisation.
 
 **Consumer Driven Contracts** turns this all around. The contract for the interaction
@@ -76,7 +76,7 @@ based on the contract.
 ![Consumer Driven Contracts](Pact1.png)
 
 This contract is then provided to the provider team (in
-some cases it is the same team) and the provider service is implemented to furfull the
+some cases it is the same team) and the provider service is implemented to fulfull the
 contract.
 
 ![Consumer Driven Contracts](Pact2.png)

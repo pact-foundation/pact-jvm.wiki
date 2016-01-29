@@ -13,7 +13,7 @@ The **Pact** family of testing frameworks ([Pact-JVM](https://github.com/DiUS/pa
 provide support for **Consumer Driven Contract Testing** between dependent systems where
 the integration is based on HTTP (or message queues for some of the implementations). They are particularly useful
 for µ-services, where there can be lots of inter-dependent services and integration
-testing quickly becomes un-feasable.
+testing quickly becomes un-feasible.
 
 Before we can get deeper into **Pact**, you need to get an understanding of **Consumer Driven Contracts**.
 
@@ -39,15 +39,15 @@ When they later need to change it, they make the changes and then
 
 I call this **Dictator Driven Contracts**.
 
-Some of the main problems are the assumptions made may not be correct for any
-consumer so there is sometimes extra work required to use the service. Also, if
+Some of the main problems are that the assumptions made may not be correct for any
+consumer, so there is sometimes extra work required to use the service. Also, if
 the instructions to change the consumer where missed, this could lead to broken
 interactions and production defects. It makes it difficult to make changes to
 your services, especially if you don't know who all your consumers are.
 
 ![Broken Consumers](consumer drivern contracts 4.png)
 
-I witnessed first hand two teams developing and consuming an API. It took them a
+I witnessed first-hand two teams developing and consuming an API. It took them a
 number of days to get the interaction working in a integration testing environment
 after building the consumer and provider because the
 consumer team assumed the API would be based on posting a JSON document
@@ -55,7 +55,7 @@ consumer team assumed the API would be based on posting a JSON document
 implemented an application/x-www-form-urlencoded POST API.
 
 But the irony is in the case for internal APIs and services, it is not that hard
-to work out who all the consumers of your service are and what their requrements may be.
+to work out who all the consumers of your service are and what their requirements may be.
 Most of the time, they all work for the same organisation.
 
 **Consumer Driven Contracts** turns this all around. The contract for the interaction
@@ -65,9 +65,9 @@ is developed by the consumer of a service.
 
 The benefits to this approach are that you know who all the consumers of your service
 are, you'll know when you make breaking changes so it is easier to make changes and the
-contract is also a form of documentation. Secondally, you'll know exactly what
+contract is also a form of documentation. Secondly, you'll know exactly what
 functionality needs to be provided so you can implement the right services needed by
-your consumers and can follow the [YAGNI](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it) priciple.
+your consumers and can follow the [YAGNI](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it) principle.
 
 The development of the interaction starts from the consumer side, hopefully with a test.
 The consumer team defines the contract for the interaction and implements the service consumer
@@ -76,7 +76,7 @@ based on the contract.
 ![Consumer Driven Contracts](Pact1.png)
 
 This contract is then provided to the provider team (in
-some cases it is the same team) and the provider service is implemented to fulfull the
+some cases it is the same team) and the provider service is implemented to fulfill the
 contract.
 
 ![Consumer Driven Contracts](Pact2.png)
@@ -120,47 +120,47 @@ interaction with a consumer, and you'll also know which consumer you have impact
 Given a set of published pact files, there are two main ways to verify that your
 provider adheres to the contracts encapsulated in the pact files.
 
-#### Using a build plugin to verify pacts
+#### Using a build plug-in to verify pacts
 
-The first way is to use a build plugin that can execute the requests in a pact
+The first way is to use a build plug-in that can execute the requests in a pact
 file against your provider. In some cases (like the Ruby Rake tasks), the provider
 is started from within a test harness (Rack Test for ruby), the requests are
 replayed and then the responses compared to the expected responses from the pact file.
 In other cases (like the Maven and Gradle plugins), the actual provider needs to
-be running and the build plugin makes the actual requests to the running provider.
+be running and the build plug-in makes the actual requests to the running provider.
 
 For an example of using the Ruby Rake tasks for a Ruby provider, read **"The Provider"**
 section of [Simplifying micro-service testing with pacts](http://dius.com.au/2014/05/19/simplifying-micro-service-testing-with-pacts/).
 
-The readmes for the JVM build plugins (Maven, Gradle, Leiningen and SBT) contain more
+The readmes for the JVM build plug-ins (Maven, Gradle, Leiningen and SBT) contain more
 information on how to use those tools. In most cases, you need to be able to start
 your provider beforehand and stop it afterwards, and have a way of providing test
 data required by the pacts. Refer to the [Service Providers](https://github.com/DiUS/pact-jvm#service-providers)
-section of the Pact-JVM readme for more information.
+section of the Pact-JVM read-me for more information.
 
 Pact has [a state change mechanism](https://github.com/realestate-com-au/pact/wiki/Provider-states)
-for contolling the state of the provider during the verification test run. Essentially,
+for controlling the state of the provider during the verification test run. Essentially,
 this is a hook that can be called before each request with a description of what the
 expected state that provider needs to be in to be able to successfully handle the
 request. Examples would be things like _"User Andy should exist"_ or _"There order table should be empty"_.
-The Ruby implementation allows setup and teardown blocks to be defined, while the
-JVM build plugins allow a state change URL to be defined which will receive a POST
+The Ruby implementation allows setup and tear-down blocks to be defined, while the
+JVM build plug-ins allow a state change URL to be defined which will receive a POST
 request with the state description before the actual request is made.
 
 #### Using a testing framework to verify pacts
 
-The biggest disadvantge in using some of the build plugins, is that you need to have
+The biggest disadvantage in using some of the build plug-ins, is that you need to have
 your provider running, and you need to be able to setup test data. This involves either
 preloading fixture data required by all the pacts beforehand, or using the state change
-mechanism to change the providers state on the fly. Both methods require a fair amount
+mechanism to change the provider's state on the fly. Both methods require a fair amount
 of orchestration, especially in a CI environment.
 
 Thanks to a community contribution, a [Pact JUnit provider runner](https://github.com/DiUS/pact-jvm/tree/master/pact-jvm-provider-junit)
  is available for people using a JVM based provider. It allows you to exercise only the portion of your
 provider code that deals with handling the requests, and you can use the JUnit setup
-and teardown mechanisms as well as a state annotation marker to setup data required for the pacts. You can also use the
+and tear-down mechanisms as well as a state annotation marker to setup data required for the pacts. You can also use the
 standard mocking frameworks to stub out dependencies, although I would add a caution
-to make sure you are not affecting behaviour with your mocks and stubs. The
+to make sure you are not affecting behavior with your mocks and stubs. The
 [README](https://github.com/DiUS/pact-jvm/tree/master/pact-jvm-provider-junit)
 contains more information.
 

@@ -13,7 +13,7 @@ The **Pact** family of testing frameworks ([Pact-JVM](https://github.com/DiUS/pa
 provide support for **Consumer Driven Contract Testing** between dependent systems where
 the integration is based on HTTP (or message queues for some of the implementations). They are particularly useful
 for µ-services, where there can be lots of inter-dependent services and integration
-testing quickly becomes un-feasible.
+testing quickly becomes unfeasible.
 
 Before we can get deeper into **Pact**, you need to get an understanding of **Consumer Driven Contracts**.
 
@@ -142,7 +142,7 @@ Pact has [a state change mechanism](https://github.com/realestate-com-au/pact/wi
 for controlling the state of the provider during the verification test run. Essentially,
 this is a hook that can be called before each request with a description of what the
 expected state that provider needs to be in to be able to successfully handle the
-request. Examples would be things like _"User Andy should exist"_ or _"There order table should be empty"_.
+request. Examples would be things like _"User Andy should exist"_ or _"The order table should be empty"_.
 The Ruby implementation allows setup and tear-down blocks to be defined, while the
 JVM build plug-ins allow a state change URL to be defined which will receive a POST
 request with the state description before the actual request is made.
@@ -166,7 +166,7 @@ contains more information.
 
 ## Where can I get support?
 
-As with most open-source projects, Pact has a vibrant on-line community. There is a [Google group](https://groups.google.com/forum/#!forum/pact-support) and a Gitter channel for the [Ruby](https://github.com/realestate-com-au/pact) and [JVM](https://github.com/DiUS/pact-jvm) versions (click on the Gitter images on the Github pages). I would recommend searching through or posting your questions there, someone will be sure to answer.
+As with most open-source projects, Pact has a vibrant online community. There is a [Google group](https://groups.google.com/forum/#!forum/pact-support) and a Gitter channel for the [Ruby](https://github.com/realestate-com-au/pact) and [JVM](https://github.com/DiUS/pact-jvm) versions (click on the Gitter images on the Github pages). I would recommend searching through or posting your questions there, someone will be sure to answer.
 
 - Pact wiki: https://github.com/realestate-com-au/pact/wiki
 - Google users group: https://groups.google.com/forum/#!forum/pact-support

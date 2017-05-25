@@ -17,8 +17,8 @@ The following table displays the status of the various pact specifications that 
 | V2 | Matching by V2 matcher in Query | :white_check_mark: |
 | V3 | messages for services that communicate via event streams and message queues | :white_check_mark: |
 | V3 | Query strings are stored as Map instead of strings | :white_check_mark: |
-| V3 | Allow multiple provider states with parameters | :x: |
-| V3 | Allow arrays of matchers to be defined against a matcher path | :x: |
-| V3 | Example generators | :x: |
+| V3 | Allow multiple provider states with parameters | :white_check_mark: |
+| V3 | Allow arrays of matchers to be defined against a matcher path | :white_check_mark: |
+| V3 | Example generators | :white_check_mark: |
 | V3 | Allow schemas to be defined request, response and message content | :x: |
 | V3 | Matching times and dates in a cross-platform manner | :x: |

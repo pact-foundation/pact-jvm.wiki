@@ -1,7 +1,7 @@
 Matching requests and responses with Pact-JVM
 ---------------------------------------------
 
-To understand the basic rules of matching, see [Matching Gotchas](https://github.com/realestate-com-au/pact/wiki/Matching-gotchas).
+To understand the basic rules of matching, see [Matching Gotchas](https://github.com/pact-foundation/pact-ruby/wiki/Matching-gotchas).
 For example test cases for matching, see the [Pact Specification Project, version 2](https://github.com/bethesque/pact-specification/tree/version-2).
 
 By default, Pact-JVM will use string equality matching following Postel's Law. This means
@@ -213,5 +213,4 @@ The expressions will have the following weightings:
 | $.body.\*.level[\*].id | $(2).body(2).*(1).level(2)[*(1)].id(2) | 8 |
 
 So for the item with id 102, the matcher with path `$.body.item1.level[1].id` and weighting 64 will be selected.
-
 

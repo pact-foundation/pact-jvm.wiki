@@ -8,7 +8,7 @@
 
 Most of Pact-JVM is written in Scala and is built with Gradle.
 
-Before you build, install `maven`.
+Before you build, install java 1.8 and `maven`.
 
 #### To build the libraries:
 

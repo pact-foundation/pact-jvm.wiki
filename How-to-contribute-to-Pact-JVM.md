@@ -16,7 +16,7 @@ Before you build, install java 1.8 and `maven`.
 
 You can publish pact-jvm to your local maven repo using:
 
-    $ ./gradlew clean install
+    $ ./gradlew publishToMavenLocal
 
 To publish to a nexus repo:
 
